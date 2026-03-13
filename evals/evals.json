@@ -1,0 +1,23 @@
+{
+  "skill_name": "sketch-parser",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "我有一个sketch设计文件在 /Users/yiche/github/sketch/1212.sketch，帮我解析一下，提取所有的设计稿数据",
+      "expected_output": "应该为每个artboard创建独立目录，包含JSON文件和images目录。JSON应包含完整的图层层级、样式、文本内容。图片应该只包含该artboard使用的图片。",
+      "files": ["/Users/yiche/github/sketch/1212.sketch"]
+    },
+    {
+      "id": 1,
+      "prompt": "Parse this sketch file: /Users/yiche/github/sketch/1212.sketch. I need the layer structure and images extracted.",
+      "expected_output": "应该检查依赖（Node.js, npm, unzip），然后运行解析脚本，输出每个artboard的目录结构。应该告诉用户输出位置和结构。",
+      "files": ["/Users/yiche/github/sketch/1212.sketch"]
+    },
+    {
+      "id": 2,
+      "prompt": "我想分析一下这个sketch文件的结构：/Users/yiche/github/sketch/1212.sketch，看看里面有哪些页面和设计稿",
+      "expected_output": "应该解析文件并告诉用户有多少个pages、多少个artboards、每个artboard的尺寸和图层数量。应该生成JSON数据供进一步分析。",
+      "files": ["/Users/yiche/github/sketch/1212.sketch"]
+    }
+  ]
+}
