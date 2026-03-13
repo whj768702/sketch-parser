@@ -16,56 +16,69 @@ Use this skill when the user:
 - Wants to extract images or assets from a Sketch file
 - Mentions "sketch file", "parse sketch", "sketch to json", etc.
 
+## Workflow
+
+1. **Check dependencies** - Verify Node.js, npm, and unzip are installed
+2. **Locate sketch file** - Get the path to the `.sketch` file from the user
+3. **Choose output directory** - Ask user or use current directory
+4. **Run the parser** - Execute `./skill.sh <sketch-file> [output-dir]` or manually run the parser script
+5. **Verify output** - Check that artboard directories were created with JSON and images
+6. **Explain results** - Tell the user what was generated and where to find it
+
+## Rules
+
+- ALWAYS check dependencies before attempting to parse
+- NEVER proceed if Node.js, npm, or unzip is missing - inform user with installation instructions
+- ALWAYS ask for the sketch file path if not provided
+- ALWAYS verify the sketch file exists before attempting to parse
+- NEVER overwrite existing output without user confirmation
+- ALWAYS explain the output structure to the user after parsing
+
 ## Prerequisites
 
-Before running the parser, check for required dependencies:
-
-```bash
-# Check Node.js
-if ! command -v node &> /dev/null; then
-  echo "❌ Node.js is not installed. Please install Node.js from https://nodejs.org/"
-  exit 1
-fi
-
-# Check npm
-if ! command -v npm &> /dev/null; then
-  echo "❌ npm is not installed. Please install npm (comes with Node.js)"
-  exit 1
-fi
-
-# Check unzip
-if ! command -v unzip &> /dev/null; then
-  echo "❌ unzip command is not found. Please install unzip:"
-  echo "  - macOS: brew install unzip"
-  echo "  - Ubuntu/Debian: sudo apt-get install unzip"
-  echo "  - CentOS/RHEL: sudo yum install unzip"
-  exit 1
-fi
-```
-
-If any dependency is missing, inform the user with installation instructions and stop.
+Required dependencies:
+- **Node.js** (v14 or higher) - https://nodejs.org/
+- **npm** (comes with Node.js)
+- **unzip** command:
+  - macOS: `brew install unzip`
+  - Ubuntu/Debian: `sudo apt-get install unzip`
+  - CentOS/RHEL: `sudo yum install unzip`
 
 ## Usage
 
-1. **Locate the sketch file** - Ask the user for the path to the `.sketch` file if not provided
+### Quick Start (Recommended)
 
-2. **Create output directory** - Create a directory for the output (or use current directory)
+Use the `skill.sh` entry script for automatic setup and parsing:
 
-3. **Copy the parser script** - Copy `scripts/parse-sketch.js` to the output directory
+```bash
+# From the skill directory
+cd skills/sketch-parser
+./skill.sh <path-to-sketch-file> [output-directory]
+```
 
-4. **Install dependencies**:
-   ```bash
-   cd <output-directory>
-   npm init -y
-   npm install
-   ```
+The script will:
+1. Check all dependencies
+2. Create output directory
+3. Copy parser script
+4. Initialize npm package
+5. Run the parser
+6. Show results
 
-5. **Run the parser**:
-   ```bash
-   node parse-sketch.js <path-to-sketch-file>
-   ```
+### Manual Usage
 
-6. **Explain the output** - Tell the user what was generated
+If you need more control, use the parser script directly:
+
+```bash
+# 1. Copy parser script
+cp scripts/parse-sketch.js <output-directory>/
+
+# 2. Initialize npm
+cd <output-directory>
+npm init -y
+
+# 3. Run parser
+node parse-sketch.js <path-to-sketch-file>
+```
 
 ## Output Structure
 
@@ -157,6 +170,19 @@ Each JSON file contains:
 ## Example Workflow
 
 ```bash
+# Using skill.sh (recommended)
+cd skills/sketch-parser
+./skill.sh ~/Downloads/design.sketch sketch-output
+
+# Explore results
+cd sketch-output
+ls -la  # See all artboard directories
+cat artboard-name/artboard-name.json | jq '.artboard.children[0]'  # Inspect layers
+```
+
+Or manually:
+
+```bash
 # 1. Check dependencies
 node --version  # Should show v14 or higher
 npm --version
@@ -165,7 +191,7 @@ unzip -v
 # 2. Set up
 mkdir sketch-output
 cd sketch-output
-cp <skill-path>/scripts/parse-sketch.js .
+cp ../scripts/parse-sketch.js .
 npm init -y
 
 # 3. Parse
